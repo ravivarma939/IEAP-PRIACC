@@ -1,0 +1,24 @@
+
+server:
+  port: 8080
+spring:
+  cloud:
+    gateway:
+      routes:
+        - id: employee
+          uri: http://employee-service:8081
+          predicates:
+            - Path=/employees/**
+        - id: finance
+          uri: http://finance-service:8082
+          predicates:
+            - Path=/finance/**
+        - id: sales
+          uri: http://sales-service:8083
+          predicates:
+            - Path=/orders/**
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
